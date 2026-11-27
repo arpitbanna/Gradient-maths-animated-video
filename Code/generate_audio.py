@@ -269,8 +269,17 @@ def probe_duration(path: Path) -> float:
 async def synth_edge_tts(text: str, mp3_path: Path, voice: str = "en-IN-PrabhatNeural") -> None:
     import edge_tts
 
-    communicate = edge_tts.Communicate(text, voice=voice, rate="+2%")
-    await communicate.save(str(mp3_path))
+    last_exc: Exception | None = None
+    for attempt in range(4):
+        try:
+            communicate = edge_tts.Communicate(text, voice=voice, rate="+4%")
+            await communicate.save(str(mp3_path))
+            if mp3_path.exists() and mp3_path.stat().st_size > 1000:
+                return
+        except Exception as exc:
+            last_exc = exc
+        await asyncio.sleep(1.2 * (attempt + 1))
+    raise RuntimeError(f"edge-tts failed after retries: {last_exc}")
 
 
 def synth_macos_say(text: str, wav_path: Path, voice: str = "Aman") -> None:
@@ -364,10 +373,15 @@ def main() -> None:
         padded_wav = cues_dir / f"{cue_id}.wav"
 
         if use_edge_tts:
-            tmp_mp3 = cues_dir / f"{cue_id}.mp3"
-            asyncio.run(synth_edge_tts(text, tmp_mp3))
-            convert_to_wav(tmp_mp3, raw_wav)
-            tmp_mp3.unlink(missing_ok=True)
+            try:
+                tmp_mp3 = cues_dir / f"{cue_id}.mp3"
+                asyncio.run(synth_edge_tts(text, tmp_mp3))
+                convert_to_wav(tmp_mp3, raw_wav)
+                tmp_mp3.unlink(missing_ok=True)
+            except Exception as exc:
+                print(f"edge-tts failed on {cue_id} ({exc}); switching to macOS 'say' (Aman en_IN) for all cues.")
+                subprocess.run([sys.executable, str(Path(__file__).resolve()), "--say"], check=True)
+                return
         else:
             synth_macos_say(text, raw_wav)
 

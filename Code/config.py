@@ -47,7 +47,7 @@ SUBJECT_NAME = "Linear Algebra and Calculus (M3)"
 STUDENT_NAME = "ARPIT SINGH PAWAR"
 STUDENT_ID = "E25B070505"
 ANIMATION_ENGINE = "Manim Community Edition"
-AI_TOOLS_NOTE = "AI Tools Used: Antigravity AI (script/code/storyboard), Automated TTS"
+AI_TOOLS_NOTE = "AI Tools Used: Antigravity AI (script/code/storyboard), edge-tts (voiceover)"
 
 # ---------------------------------------------------------------------------
 # Official Colour Palette (Section 4 specification)
@@ -251,9 +251,11 @@ def make_3d_contour_circle(axes: ThreeDAxes, c: float, z_level: float = 0.02, co
 def make_2d_contour_circle(axes: Axes, c: float, color: str = CONTOUR_CYAN, stroke_width: float = 2.0):
     """Create a circular contour curve x^2 + y^2 = c in 2D axes."""
     radius = math.sqrt(c)
-    return axes.plot_parametric_curve(
+    curve = axes.plot_parametric_curve(
         lambda t: [radius * math.cos(t), radius * math.sin(t), 0.0],
         t_range=[0, 2 * math.pi, 0.05],
         color=color,
         stroke_width=stroke_width,
     )
+    curve.set_fill(opacity=0.0)
+    return curve

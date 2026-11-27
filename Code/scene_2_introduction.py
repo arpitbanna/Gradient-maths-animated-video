@@ -67,13 +67,13 @@ class Scene2Introduction(Scene):
         sample_pt = Dot(axes.c2p(2, 2), radius=0.09, color=IMPORTANT_YELLOW)
         pt_lbl = MathTex("(x, y)", font_size=26, color=IMPORTANT_YELLOW).next_to(sample_pt, DOWN + LEFT, buff=0.12)
 
-        right_card = make_card(width=6.0, height=5.2, fill_opacity=0.86)
-        right_card.to_edge(RIGHT, buff=0.6).shift(DOWN * 0.35)
+        right_card = make_card(width=6.2, height=5.75, fill_opacity=0.86)
+        right_card.to_edge(RIGHT, buff=0.5).shift(DOWN * 0.25)
 
-        fn_tex = MathTex(r"z = f(x, y)", font_size=40, color=EQUATION_WHITE)
-        fn_desc = Text("Differentiable function of two variables", font_size=21, color=MUTED_TEXT)
-        fn_block = VGroup(fn_tex, fn_desc).arrange(DOWN, buff=0.18)
-        fn_block.move_to(right_card.get_top() + DOWN * 0.95)
+        fn_tex = MathTex(r"z = f(x, y)", font_size=38, color=EQUATION_WHITE)
+        fn_desc = Text("Differentiable function of two variables", font_size=20, color=MUTED_TEXT)
+        fn_block = VGroup(fn_tex, fn_desc).arrange(DOWN, buff=0.14)
+        fn_block.move_to(right_card.get_top() + DOWN * 0.72)
 
         elapsed = 0.8
         self.play(
@@ -105,8 +105,8 @@ class Scene2Introduction(Scene):
             Text(":  slope along y  (x fixed)", font_size=21, color=EQUATION_WHITE),
         ).arrange(RIGHT, buff=0.25)
 
-        partials_group = VGroup(px_row, py_row).arrange(DOWN, aligned_edge=LEFT, buff=0.35)
-        partials_group.next_to(fn_block, DOWN, buff=0.45)
+        partials_group = VGroup(px_row, py_row).arrange(DOWN, aligned_edge=LEFT, buff=0.26)
+        partials_group.next_to(fn_block, DOWN, buff=0.30)
 
         dx_tag = MathTex(r"\frac{\partial f}{\partial x}", font_size=24, color=X_AXIS_RED).next_to(dx_arrow, DOWN, buff=0.12)
         dy_tag = MathTex(r"\frac{\partial f}{\partial y}", font_size=24, color=Y_AXIS_GREEN).next_to(dy_arrow, LEFT, buff=0.12)
@@ -137,17 +137,17 @@ class Scene2Introduction(Scene):
 
         grad_def = MathTex(
             r"\nabla f(x, y) = \begin{bmatrix} \dfrac{\partial f}{\partial x} \\[8pt] \dfrac{\partial f}{\partial y} \end{bmatrix} = \left(\frac{\partial f}{\partial x},\, \frac{\partial f}{\partial y}\right)",
-            font_size=30,
+            font_size=28,
             color=EQUATION_WHITE,
         )
-        grad_def.next_to(partials_group, DOWN, buff=0.42)
-        grad_box = SurroundingRectangle(grad_def, color=GRADIENT_ORANGE, buff=0.16, corner_radius=0.1)
+        grad_def.next_to(partials_group, DOWN, buff=0.32)
+        grad_box = SurroundingRectangle(grad_def, color=GRADIENT_ORANGE, buff=0.14, corner_radius=0.1)
 
         meaning_text = Text(
             "Direction = steepest climb   •   Length = steepness",
-            font_size=19,
+            font_size=18,
             color=IMPORTANT_YELLOW,
-        ).next_to(grad_box, DOWN, buff=0.22)
+        ).next_to(grad_box, DOWN, buff=0.18)
 
         elapsed = 0.0
         self.play(Create(grad_arrow), FadeIn(grad_tag), Write(grad_def), run_time=2.8)

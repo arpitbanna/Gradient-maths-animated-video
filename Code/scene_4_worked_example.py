@@ -13,6 +13,7 @@ Synchronized with live 1:1 XY-plane graph showing P(1, 2), components, gradient,
 from __future__ import annotations
 
 import math
+import numpy as np
 from manim import (
     Arrow,
     BraceBetweenPoints,
@@ -79,11 +80,12 @@ class Scene4WorkedExample(Scene):
         y_lbl = MathTex("y", font_size=24, color=Y_AXIS_GREEN).next_to(axes.y_axis.get_end(), UP, buff=0.1)
 
         contours = VGroup(
-            *[make_2d_contour_circle(axes, c, color=CONTOUR_CYAN, stroke_width=1.4) for c in CONTOUR_LEVELS]
+            *[make_2d_contour_circle(axes, c, color=CONTOUR_CYAN, stroke_width=1.8) for c in CONTOUR_LEVELS]
         )
-        contours.set_opacity(0.45)
-        contour_p = make_2d_contour_circle(axes, 5, color=IMPORTANT_YELLOW, stroke_width=2.0)
-        contour_p.set_opacity(0.65)
+        for ring in contours:
+            ring.set_fill(opacity=0.0).set_stroke(opacity=0.52)
+        contour_p = make_2d_contour_circle(axes, 5, color=IMPORTANT_YELLOW, stroke_width=2.4)
+        contour_p.set_fill(opacity=0.0).set_stroke(opacity=0.82)
 
         p_dot = Dot(axes.c2p(1, 2), radius=0.09, color=IMPORTANT_YELLOW)
         p_lbl = MathTex(r"P(1, 2)", font_size=24, color=IMPORTANT_YELLOW).next_to(p_dot, LEFT + DOWN, buff=0.1)
@@ -197,7 +199,7 @@ class Scene4WorkedExample(Scene):
             max_tip_length_to_length_ratio=0.13,
         )
         grad_lbl = MathTex(r"\nabla f(1,2)=(2,4)", font_size=22, color=GRADIENT_ORANGE).next_to(
-            grad_arrow.get_center(), LEFT + UP, buff=0.14
+            grad_arrow.get_end(), UP, buff=0.12
         )
 
         elapsed = 0.0
@@ -228,8 +230,15 @@ class Scene4WorkedExample(Scene):
         step5_grp = VGroup(step5_lbl, step5_eq).arrange(DOWN, aligned_edge=LEFT, buff=0.14)
         step5_grp.next_to(step4_grp, DOWN, aligned_edge=LEFT, buff=0.36)
 
-        len_brace = BraceBetweenPoints(axes.c2p(1, 2), axes.c2p(3, 6), direction=(-2 / math.sqrt(5), 1 / math.sqrt(5)), color=IMPORTANT_YELLOW)
-        len_tex = MathTex(r"2\sqrt{5}", font_size=22, color=IMPORTANT_YELLOW).next_to(len_brace, LEFT + UP, buff=0.06)
+        len_brace = BraceBetweenPoints(
+            axes.c2p(1, 2),
+            axes.c2p(3, 6),
+            direction=np.array([-2 / math.sqrt(5), 1 / math.sqrt(5), 0.0]),
+            color=IMPORTANT_YELLOW,
+        )
+        len_tex = MathTex(r"2\sqrt{5}", font_size=22, color=IMPORTANT_YELLOW).next_to(
+            len_brace.get_center(), LEFT + UP, buff=0.20
+        )
 
         elapsed = 0.0
         self.play(

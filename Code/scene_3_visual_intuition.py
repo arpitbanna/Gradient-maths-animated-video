@@ -72,7 +72,7 @@ class Scene3VisualIntuition(ThreeDScene):
             y_length=7.56,
             z_length=4.2,
         )
-        axes.shift(DOWN * 0.4)
+        axes.shift(DOWN * 0.15)
 
         surface = make_paraboloid_surface(
             axes, u_range=(-2.5, 2.5), v_range=(-2.5, 2.5), resolution=(28, 28), fill_opacity=0.68
@@ -231,7 +231,7 @@ class Scene3VisualIntuition(ThreeDScene):
 
         elapsed = 0.0
         # Tilt camera upward toward a steep overhead view to reveal the 90-degree angle cleanly
-        self.move_camera(phi=26 * DEGREES, theta=-68 * DEGREES, zoom=0.95, run_time=3.2)
+        self.move_camera(phi=26 * DEGREES, theta=-68 * DEGREES, zoom=0.78, run_time=3.2)
         elapsed += 3.2
         self.play(
             FadeIn(tangent_line),

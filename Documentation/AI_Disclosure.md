@@ -2,8 +2,8 @@
 
 **Project:** Understanding the Gradient — The Mathematics of Steepest Ascent  
 **Subject:** Linear Algebra and Calculus (M3)  
-**Student Name:** [STUDENT NAME]  
-**Student ID:** [STUDENT ID]
+**Student Name:** ARPIT SINGH PAWAR  
+**Student ID:** E25B070505
 
 ---
 
@@ -18,7 +18,7 @@ In accordance with academic integrity and the M3 Animation Video Project guideli
      - Write the automated mathematical verification script (`Code/verify_math.py`) and project documentation.
 
 2. **Voice-Over Generation:**
-   - **Speech Synthesis (`edge-tts` / macOS `say` TTS)** — check the actual engine recorded in `Assets/Audio/audio_manifest.json` after rendering. *(If you record your own voice manually using `Documentation/Voiceover_Script.md`, update this entry accordingly and re-render.)*
+   - **Microsoft Edge Neural TTS (`edge-tts`, voice `en-IN-PrabhatNeural`)** was used to synthesize clear, natural Indian-English student narration cues recorded in `Assets/Audio/audio_manifest.json`. *(If you replace the narration with your own voice recording using `Documentation/Voiceover_Script.md`, update this line accordingly and re-run `Code/main.py --skip-audio`.)*
 
 3. **Mathematical Visualization & Media Tooling (Non-AI):**
    - **Manim Community Edition** (Python animation engine)

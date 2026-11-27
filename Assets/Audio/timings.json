@@ -1,0 +1,129 @@
+{
+  "engine": "edge-tts (en-IN-PrabhatNeural)",
+  "total_duration": 343.492,
+  "scene_durations": {
+    "1": 40.356,
+    "2": 47.796,
+    "3": 63.556,
+    "4": 96.572,
+    "5": 65.268,
+    "6": 29.944
+  },
+  "cues": {
+    "s1_c1": {
+      "scene": 1,
+      "duration": 7.056,
+      "padded_duration": 7.856
+    },
+    "s1_c2": {
+      "scene": 1,
+      "duration": 14.256,
+      "padded_duration": 15.156
+    },
+    "s1_c3": {
+      "scene": 1,
+      "duration": 16.344,
+      "padded_duration": 17.344
+    },
+    "s2_c1": {
+      "scene": 2,
+      "duration": 13.152,
+      "padded_duration": 13.952
+    },
+    "s2_c2": {
+      "scene": 2,
+      "duration": 18.48,
+      "padded_duration": 19.38
+    },
+    "s2_c3": {
+      "scene": 2,
+      "duration": 13.464,
+      "padded_duration": 14.464
+    },
+    "s3_c1": {
+      "scene": 3,
+      "duration": 15.504,
+      "padded_duration": 16.404
+    },
+    "s3_c2": {
+      "scene": 3,
+      "duration": 15.96,
+      "padded_duration": 16.86
+    },
+    "s3_c3": {
+      "scene": 3,
+      "duration": 12.672,
+      "padded_duration": 13.572
+    },
+    "s3_c4": {
+      "scene": 3,
+      "duration": 15.72,
+      "padded_duration": 16.72
+    },
+    "s4_c1": {
+      "scene": 4,
+      "duration": 12.432,
+      "padded_duration": 13.332
+    },
+    "s4_c2": {
+      "scene": 4,
+      "duration": 10.872,
+      "padded_duration": 11.772
+    },
+    "s4_c3": {
+      "scene": 4,
+      "duration": 10.92,
+      "padded_duration": 11.82
+    },
+    "s4_c4": {
+      "scene": 4,
+      "duration": 9.528,
+      "padded_duration": 10.428
+    },
+    "s4_c5": {
+      "scene": 4,
+      "duration": 17.928,
+      "padded_duration": 18.928
+    },
+    "s4_c6": {
+      "scene": 4,
+      "duration": 12.912,
+      "padded_duration": 13.812
+    },
+    "s4_c7": {
+      "scene": 4,
+      "duration": 15.48,
+      "padded_duration": 16.48
+    },
+    "s5_c1": {
+      "scene": 5,
+      "duration": 10.728,
+      "padded_duration": 11.628
+    },
+    "s5_c2": {
+      "scene": 5,
+      "duration": 17.64,
+      "padded_duration": 18.64
+    },
+    "s5_c3": {
+      "scene": 5,
+      "duration": 12.696,
+      "padded_duration": 13.696
+    },
+    "s5_c4": {
+      "scene": 5,
+      "duration": 20.304,
+      "padded_duration": 21.304
+    },
+    "s6_c1": {
+      "scene": 6,
+      "duration": 18.456,
+      "padded_duration": 19.456
+    },
+    "s6_c2": {
+      "scene": 6,
+      "duration": 9.288,
+      "padded_duration": 10.488
+    }
+  }
+}
